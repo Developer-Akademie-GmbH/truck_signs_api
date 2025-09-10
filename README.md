@@ -11,7 +11,12 @@
 
 ## Table of Contents
 * [Description](#description)
+* [Quickstart](#quickstart)
+* [Docker Setup](#docker-setup)
+  * [How to Build the Image](#how-to-build-the-image)
+  * [Docker Run Command](#docker-run-command)
 * [Installation](#installation)
+* [Usage](#usage)
 * [Screenshots of the Django Backend Admin Panel](#screenshots)
 * [Useful Links](#useful_links)
 
@@ -37,11 +42,169 @@ Most of the models do what can be inferred from their name. The following dots a
 
 To manage the payments, the payment gateway in use is [Stripe](https://stripe.com/).
 
+## Quickstart
+
+### Prerequisites
+- Docker and Docker Compose installed
+- Basic understanding of containerized applications
+
+### Quick Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ttariik/truck_signs_api.git
+   cd truck_signs_api
+   ```
+
+2. Copy the environment file and configure:
+   ```bash
+   cp env.example .env
+   # Edit .env with your configuration
+   ```
+
+3. Build and run with Docker Compose:
+   ```bash
+   docker-compose up --build
+   ```
+
+4. Access the application:
+   - API: http://localhost:8020
+   - Admin Panel: http://localhost:8020/admin (admin/admin123)
+
+## Docker Setup
+
+This application is designed to run in Docker containers with PostgreSQL database support.
+
+### How to Build the Image
+
+Build the Docker image manually:
+```bash
+# Build the image
+docker build -t truck-signs-api .
+
+# Or build with specific tag
+docker build -t truck-signs-api:latest .
+```
+
+### Docker Run Command
+
+#### Option 1: Using Docker Compose (Recommended)
+```bash
+# Start all services (API + Database)
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+```
+
+#### Option 2: Manual Docker Commands
+First, create a network and start PostgreSQL:
+```bash
+# Create network
+docker network create truck_signs_network
+
+# Start PostgreSQL container
+docker run -d \
+  --name truck_signs_db \
+  --network truck_signs_network \
+  -e POSTGRES_DB=trucksigns_db \
+  -e POSTGRES_USER=trucksigns_user \
+  -e POSTGRES_PASSWORD=supertrucksignsuser! \
+  -p 5432:5432 \
+  postgres:13-alpine
+
+# Start the API container
+docker run -d \
+  --name truck_signs_api \
+  --network truck_signs_network \
+  -p 8020:8020 \
+  -e DB_NAME=trucksigns_db \
+  -e DB_USER=trucksigns_user \
+  -e DB_PASSWORD=supertrucksignsuser! \
+  -e DB_HOST=truck_signs_db \
+  -e DB_PORT=5432 \
+  -e SECRET_KEY=your-secret-key-here \
+  -e DJANGO_SUPERUSER_USERNAME=admin \
+  -e DJANGO_SUPERUSER_EMAIL=admin@trucksigns.com \
+  -e DJANGO_SUPERUSER_PASSWORD=admin123 \
+  truck-signs-api
+```
+
+### Environment Variables
+
+The following environment variables can be configured:
+
+#### Required Variables:
+- `SECRET_KEY`: Django secret key
+- `DB_NAME`: Database name
+- `DB_USER`: Database user
+- `DB_PASSWORD`: Database password
+- `DB_HOST`: Database host
+- `DB_PORT`: Database port
+
+#### Optional Variables:
+- `DJANGO_SUPERUSER_USERNAME`: Admin username (default: admin)
+- `DJANGO_SUPERUSER_EMAIL`: Admin email
+- `DJANGO_SUPERUSER_PASSWORD`: Admin password
+- `CLOUD_NAME`: Cloudinary cloud name
+- `CLOUD_API_KEY`: Cloudinary API key
+- `CLOUD_API_SECRET`: Cloudinary API secret
+- `STRIPE_PUBLISHABLE_KEY`: Stripe publishable key
+- `STRIPE_SECRET_KEY`: Stripe secret key
+- `EMAIL_HOST_USER`: Email host user
+- `EMAIL_HOST_PASSWORD`: Email host password
+
 ### Brief Explanation of the Views
 
 Most of the views are CBV imported from _rest_framework.generics_, and they allow the backend api to do the basic CRUD operations expected, and so they inherit from the _ListAPIView_, _CreateAPIView_, _RetrieveAPIView_, ..., and so on.
 
 The behavior of some of the views had to be modified to address functionalities such as creation of order and payment, as in this case, for example, both functionalities are implemented in the same view, and so a _GenericAPIView_ was the view from which it inherits. Another example of this is the _UploadCustomerImage_ View that takes the vinyl template uploaded by the clients and creates a new product based on it.
+
+## Usage
+
+### Configuration
+
+The application uses environment variables for configuration. You can modify the behavior by:
+
+1. **Database Configuration**: Change database settings in your `.env` file
+2. **External Services**: Configure Cloudinary for media storage and Stripe for payments
+3. **Email Settings**: Set up SMTP for email notifications
+4. **Security**: Always use strong secret keys in production
+
+### Container Management
+
+```bash
+# Check container status
+docker-compose ps
+
+# View application logs
+docker-compose logs web
+
+# View database logs
+docker-compose logs db
+
+# Execute commands in running container
+docker-compose exec web python manage.py shell
+
+# Restart services
+docker-compose restart
+
+# Update and rebuild
+docker-compose up --build --force-recreate
+```
+
+### Development vs Production
+
+The application uses different settings:
+- **Development**: `truck_signs_designs.settings.dev`
+- **Production**: `truck_signs_designs.settings.production` (default in Docker)
+
+To run in development mode, set:
+```bash
+DJANGO_SETTINGS_MODULE=truck_signs_designs.settings.dev
+```
 
 ## Installation
 

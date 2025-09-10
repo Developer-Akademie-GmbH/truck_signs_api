@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:13-alpine
+    container_name: truck_signs_db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-trucksigns_db}
+      POSTGRES_USER: ${DB_USER:-trucksigns_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-supertrucksignsuser!}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    networks:
+      - truck_signs_network
+    restart: unless-stopped
+
+  web:
+    build: .
+    container_name: truck_signs_api
+    environment:
+      # Database settings
+      DB_NAME: ${DB_NAME:-trucksigns_db}
+      DB_USER: ${DB_USER:-trucksigns_user}
+      DB_PASSWORD: ${DB_PASSWORD:-supertrucksignsuser!}
+      DB_HOST: db
+      DB_PORT: 5432
+      
+      # Django settings
+      SECRET_KEY: ${SECRET_KEY:-your-secret-key-here}
+      DJANGO_SETTINGS_MODULE: truck_signs_designs.settings.docker
+      
+      # Superuser settings
+      DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME:-admin}
+      DJANGO_SUPERUSER_EMAIL: ${DJANGO_SUPERUSER_EMAIL:-admin@trucksigns.com}
+      DJANGO_SUPERUSER_PASSWORD: ${DJANGO_SUPERUSER_PASSWORD:-admin123}
+      
+      # Cloudinary settings (optional)
+      CLOUD_NAME: ${CLOUD_NAME:-}
+      CLOUD_API_KEY: ${CLOUD_API_KEY:-}
+      CLOUD_API_SECRET: ${CLOUD_API_SECRET:-}
+      
+      # Stripe settings (optional)
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      
+      # Email settings (optional)
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_ADMIN: ${EMAIL_ADMIN:-admin@trucksigns.com}
+      
+      # Domain settings
+      CURRENT_ADMIN_DOMAIN: ${CURRENT_ADMIN_DOMAIN:-localhost:8020}
+    ports:
+      - "8020:8020"
+    depends_on:
+      - db
+    networks:
+      - truck_signs_network
+    restart: unless-stopped
+    volumes:
+      - static_volume:/app/staticfiles
+
+volumes:
+  postgres_data:
+  static_volume:
+
+networks:
+  truck_signs_network:
+    driver: bridge
