@@ -1,321 +1,531 @@
 <div align="center">
 
-![Truck Signs](./screenshots/Truck_Signs_logo.png)
+![Truck Signs Logo](./screenshots/Truck_Signs_logo.png)
 
-# Signs for Trucks
+# 🚛 Truck Signs API
 
-![Python version](https://img.shields.io/badge/Pythn-3.8.10-4c566a?logo=python&&longCache=true&logoColor=white&colorB=pink&style=flat-square&colorA=4c566a) ![Django version](https://img.shields.io/badge/Django-2.2.8-4c566a?logo=django&&longCache=truelogoColor=white&colorB=pink&style=flat-square&colorA=4c566a) ![Django-RestFramework](https://img.shields.io/badge/Django_Rest_Framework-3.12.4-red.svg?longCache=true&style=flat-square&logo=django&logoColor=white&colorA=4c566a&colorB=pink)
+### *Professional Vinyl & Lettering E-Commerce Platform*
 
+[![Python](https://img.shields.io/badge/Python-3.9+-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Django](https://img.shields.io/badge/Django-2.2.8-092e20?style=for-the-badge&logo=django&logoColor=white)](https://djangoproject.com)
+[![DRF](https://img.shields.io/badge/Django_REST-3.12.4-red?style=for-the-badge&logo=django&logoColor=white)](https://django-rest-framework.org)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-13-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://postgresql.org)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ed?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
+[![Stripe](https://img.shields.io/badge/Stripe-Integrated-635bff?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com)
+
+---
+
+*A comprehensive REST API for managing custom truck vinyl signs, lettering services, and e-commerce operations with integrated payment processing.*
+
+[🚀 Quick Start](#-quick-start) • [📖 Documentation](#-api-documentation) • [🐳 Docker Setup](#-docker-deployment) • [🖼️ Screenshots](#-screenshots)
 
 </div>
 
-## Table of Contents
-* [Description](#description)
-* [Quickstart](#quickstart)
-* [Docker Setup](#docker-setup)
-  * [How to Build the Image](#how-to-build-the-image)
-  * [Docker Run Command](#docker-run-command)
-* [Installation](#installation)
-* [Usage](#usage)
-* [Screenshots of the Django Backend Admin Panel](#screenshots)
-* [Useful Links](#useful_links)
+---
 
+## ✨ Features
 
+<div align="center">
+<table>
+<tr>
+<td align="center" width="33%">
 
-## Description
+### 🎨 **Custom Design Engine**
+Advanced vinyl customization system with logo integration and dynamic lettering options
 
-__Signs for Trucks__ is an online store to buy pre-designed vinyls with custom lines of letters (often call truck letterings). The store also allows clients to upload their own designs and to customize them on the website as well. Aside from the vinyls that are the main product of the store, clients can also purchase simple lettering vinyls with no truck logo, a fire extinguisher vinyl, and/or a vinyl with only the truck unit number (or another number selected by the client).
+</td>
+<td align="center" width="33%">
 
-### Settings
+### 💳 **Payment Processing**
+Secure Stripe integration with order management and automated invoice generation
 
-The __settings__ folder inside the trucks_signs_designs folder contains the different setting's configuration for each environment (so far the environments are development, docker testing, and production). Those files are extensions of the base.py file which contains the basic configuration shared among the different environments (for example, the value of the template directory location). In addition, the .env file inside this folder has the environment variables that are mostly sensitive information and should always be configured before use. By default, the environment in use is the decker testing. To change between environments modify the \_\_init.py\_\_ file.
+</td>
+<td align="center" width="33%">
 
-### Models
+### ⚡ **RESTful API**
+Comprehensive REST endpoints with Django REST Framework and detailed documentation
 
-Most of the models do what can be inferred from their name. The following dots are notes about some of the models to make clearer their propose:
-- __Category Model:__ The category of the vinyls in the store. It contains the title of the category as well as the basic properties shared among products that belong to a same category. For example, _Truck Logo_ is a category for all vinyls that has a logo of a truck plus some lines of letterings (note that the vinyls are instances of the model _Product_). Another category is _Fire Extinguisher_, that is for all vinyls that has a logo of a fire extinguisher. 
-- __Lettering Item Category:__ This is the category of the lettering, for example: _Company Name_, _VIM NUMBER_, ... Each has a different pricing.
-- __Lettering Item Variations:__ This contains a foreign key to the __Lettering Item Category__ and the text added by the client.
-- __Product Variation:__ This model has the original product as a foreign key, plus the lettering lines (instances of the __Lettering Item Variations__ model) added by the client.
-- __Order:__ Contains the cart (in this case the cart is just a vinyl as only one product can be purchased each time). It also contains the contact and shipping information of the client.
-- __Payment:__ It has the payment information such as the time of the purchase and the client id in Stripe.
+</td>
+</tr>
+<tr>
+<td align="center" width="33%">
 
-To manage the payments, the payment gateway in use is [Stripe](https://stripe.com/).
+### 📱 **Responsive Admin**
+Mobile-optimized Django admin panel for complete business management
 
-## Quickstart
+</td>
+<td align="center" width="33%">
+
+### 🔒 **Enterprise Security**
+Production-ready security features with environment-based configuration
+
+</td>
+<td align="center" width="33%">
+
+### 🐳 **Docker Ready**
+Complete containerization with PostgreSQL and automated deployment scripts
+
+</td>
+</tr>
+</table>
+</div>
+
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
-- Docker and Docker Compose installed
-- Basic understanding of containerized applications
 
-### Quick Setup
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ttariik/truck_signs_api.git
-   cd truck_signs_api
-   ```
+- **Docker & Docker Compose** (Recommended)
+- **Python 3.9+** (For local development)
+- **PostgreSQL 13+** (If running locally)
 
-2. Copy the environment file and configure:
-   ```bash
-   cp env.example .env
-   # Edit .env with your configuration
-   ```
+### ⚡ One-Command Setup
 
-3. Build and run with Docker Compose:
-   ```bash
-   docker-compose up --build
-   ```
-
-4. Access the application:
-   - API: http://localhost:8020
-   - Admin Panel: http://localhost:8020/admin (admin/admin123)
-
-## Docker Setup
-
-This application is designed to run in Docker containers with PostgreSQL database support.
-
-### How to Build the Image
-
-Build the Docker image manually:
 ```bash
-# Build the image
-docker build -t truck-signs-api .
+# Clone the repository
+git clone https://github.com/your-username/truck-signs-api.git
+cd truck-signs-api
 
-# Or build with specific tag
-docker build -t truck-signs-api:latest .
+# Start with Docker (Recommended)
+docker-compose up --build -d
+
+# 🎉 Access your application
+# API: http://localhost:8020
+# Admin: http://localhost:8020/admin (admin/admin123)
 ```
 
-### Docker Run Command
+### 🔧 Environment Configuration
 
-#### Option 1: Using Docker Compose (Recommended)
 ```bash
-# Start all services (API + Database)
-docker-compose up -d
+# Copy and customize environment variables
+cp env.example .env
 
-# View logs
+# Edit .env with your configuration
+nano .env
+```
+
+---
+
+## 🐳 Docker Deployment
+
+### Production-Ready Setup
+
+```bash
+# Build and start all services
+docker-compose up --build -d
+
+# Monitor logs
 docker-compose logs -f
 
-# Stop services
-docker-compose down
+# Check status
+docker-compose ps
 ```
 
-#### Option 2: Manual Docker Commands
-First, create a network and start PostgreSQL:
+### Container Architecture
+
+```mermaid
+graph TB
+    A[🌐 Nginx Proxy] --> B[🐍 Django API]
+    B --> C[🐘 PostgreSQL]
+    B --> D[☁️ Cloudinary]
+    B --> E[💳 Stripe API]
+    
+    style A fill:#2196F3,stroke:#1976D2,color:#fff
+    style B fill:#4CAF50,stroke:#388E3C,color:#fff
+    style C fill:#FF9800,stroke:#F57C00,color:#fff
+    style D fill:#9C27B0,stroke:#7B1FA2,color:#fff
+    style E fill:#673AB7,stroke:#512DA8,color:#fff
+```
+
+### Service Configuration
+
+| Service | Port | Description |
+|---------|------|-------------|
+| **Web API** | `8020` | Django REST Framework API |
+| **Database** | `5432` | PostgreSQL Database |
+| **Admin Panel** | `8020/admin` | Django Administrative Interface |
+
+---
+
+## 📖 API Documentation
+
+### 🛣️ Core Endpoints
+
+<details>
+<summary><b>🏷️ Product Management</b></summary>
+
 ```bash
-# Create network
-docker network create truck_signs_network
-
-# Start PostgreSQL container
-docker run -d \
-  --name truck_signs_db \
-  --network truck_signs_network \
-  -e POSTGRES_DB=trucksigns_db \
-  -e POSTGRES_USER=trucksigns_user \
-  -e POSTGRES_PASSWORD=supertrucksignsuser! \
-  -p 5432:5432 \
-  postgres:13-alpine
-
-# Start the API container
-docker run -d \
-  --name truck_signs_api \
-  --network truck_signs_network \
-  -p 8020:8020 \
-  -e DB_NAME=trucksigns_db \
-  -e DB_USER=trucksigns_user \
-  -e DB_PASSWORD=supertrucksignsuser! \
-  -e DB_HOST=truck_signs_db \
-  -e DB_PORT=5432 \
-  -e SECRET_KEY=your-secret-key-here \
-  -e DJANGO_SUPERUSER_USERNAME=admin \
-  -e DJANGO_SUPERUSER_EMAIL=admin@trucksigns.com \
-  -e DJANGO_SUPERUSER_PASSWORD=admin123 \
-  truck-signs-api
+GET    /truck-signs/categories/           # List all categories
+GET    /truck-signs/products/             # List all products
+GET    /truck-signs/product-detail/{id}/  # Product details
+GET    /truck-signs/product-color/        # Available colors
+POST   /truck-signs/upload-customer-image/ # Upload custom designs
 ```
+
+</details>
+
+<details>
+<summary><b>🛒 Order & Payment</b></summary>
+
+```bash
+POST   /truck-signs/order/{id}/create/    # Create new order
+GET    /truck-signs/order/{id}/retrieve/  # Get order details
+POST   /truck-signs/order-payment/{id}/   # Process payment
+```
+
+</details>
+
+<details>
+<summary><b>💬 Customer Interaction</b></summary>
+
+```bash
+GET    /truck-signs/comments/             # List comments
+POST   /truck-signs/comment/create/       # Create comment
+GET    /truck-signs/truck-logo-list/      # Available logos
+```
+
+</details>
+
+### 📊 Response Format
+
+```json
+{
+  "status": "success",
+  "data": {
+    "id": 1,
+    "name": "Custom Truck Lettering",
+    "category": "Truck Logo",
+    "price": 89.99,
+    "colors": ["Red", "Blue", "White"],
+    "created_at": "2023-01-01T00:00:00Z"
+  },
+  "message": "Product retrieved successfully"
+}
+```
+
+---
+
+## ⚙️ Configuration
 
 ### Environment Variables
 
-The following environment variables can be configured:
-
-#### Required Variables:
-- `SECRET_KEY`: Django secret key
-- `DB_NAME`: Database name
-- `DB_USER`: Database user
-- `DB_PASSWORD`: Database password
-- `DB_HOST`: Database host
-- `DB_PORT`: Database port
-
-#### Optional Variables:
-- `DJANGO_SUPERUSER_USERNAME`: Admin username (default: admin)
-- `DJANGO_SUPERUSER_EMAIL`: Admin email
-- `DJANGO_SUPERUSER_PASSWORD`: Admin password
-- `CLOUD_NAME`: Cloudinary cloud name
-- `CLOUD_API_KEY`: Cloudinary API key
-- `CLOUD_API_SECRET`: Cloudinary API secret
-- `STRIPE_PUBLISHABLE_KEY`: Stripe publishable key
-- `STRIPE_SECRET_KEY`: Stripe secret key
-- `EMAIL_HOST_USER`: Email host user
-- `EMAIL_HOST_PASSWORD`: Email host password
-
-### Brief Explanation of the Views
-
-Most of the views are CBV imported from _rest_framework.generics_, and they allow the backend api to do the basic CRUD operations expected, and so they inherit from the _ListAPIView_, _CreateAPIView_, _RetrieveAPIView_, ..., and so on.
-
-The behavior of some of the views had to be modified to address functionalities such as creation of order and payment, as in this case, for example, both functionalities are implemented in the same view, and so a _GenericAPIView_ was the view from which it inherits. Another example of this is the _UploadCustomerImage_ View that takes the vinyl template uploaded by the clients and creates a new product based on it.
-
-## Usage
-
-### Configuration
-
-The application uses environment variables for configuration. You can modify the behavior by:
-
-1. **Database Configuration**: Change database settings in your `.env` file
-2. **External Services**: Configure Cloudinary for media storage and Stripe for payments
-3. **Email Settings**: Set up SMTP for email notifications
-4. **Security**: Always use strong secret keys in production
-
-### Container Management
+<details>
+<summary><b>🔐 Required Variables</b></summary>
 
 ```bash
-# Check container status
-docker-compose ps
+# Database Configuration
+DB_NAME=trucksigns_db
+DB_USER=trucksigns_user
+DB_PASSWORD=your_secure_password
+DB_HOST=db
+DB_PORT=5432
 
-# View application logs
-docker-compose logs web
-
-# View database logs
-docker-compose logs db
-
-# Execute commands in running container
-docker-compose exec web python manage.py shell
-
-# Restart services
-docker-compose restart
-
-# Update and rebuild
-docker-compose up --build --force-recreate
+# Django Settings
+SECRET_KEY=your_django_secret_key
+DJANGO_SETTINGS_MODULE=truck_signs_designs.settings.docker
 ```
 
-### Development vs Production
+</details>
 
-The application uses different settings:
-- **Development**: `truck_signs_designs.settings.dev`
-- **Production**: `truck_signs_designs.settings.production` (default in Docker)
+<details>
+<summary><b>🔧 Optional Integrations</b></summary>
 
-To run in development mode, set:
 ```bash
-DJANGO_SETTINGS_MODULE=truck_signs_designs.settings.dev
+# Cloudinary (Media Storage)
+CLOUD_NAME=your_cloudinary_name
+CLOUD_API_KEY=your_api_key
+CLOUD_API_SECRET=your_api_secret
+
+# Stripe (Payment Processing)
+STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_SECRET_KEY=sk_test_...
+
+# Email Configuration
+EMAIL_HOST_USER=your_email@domain.com
+EMAIL_HOST_PASSWORD=your_email_password
+EMAIL_ADMIN=admin@trucksigns.com
+
+# Admin User
+DJANGO_SUPERUSER_USERNAME=admin
+DJANGO_SUPERUSER_EMAIL=admin@trucksigns.com
+DJANGO_SUPERUSER_PASSWORD=secure_admin_password
 ```
 
-## Installation
-
-1. Clone the repo:
-    ```bash
-    git clone <INSERT URL>
-    ```
-1. Configure a virtual env and set up the database. See [Link for configuring Virtual Environment](https://docs.python-guide.org/dev/virtualenvs/) and [Link for Database setup](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-16-04).
-1. Configure the environment variables.
-    1. Copy the content of the example env file that is inside the truck_signs_designs folder into a .env file:
-        ```bash
-        cd truck_signs_designs/settings
-        cp simple_env_config.env .env
-        ```
-    1. The new .env file should contain all the environment variables necessary to run all the django app in all the environments. However, the only needed variables for the development environment to run are the following:
-        ```bash
-        SECRET_KEY
-        DB_NAME
-        DB_USER
-        DB_PASSWORD
-        DB_HOST
-        DB_PORT
-        STRIPE_PUBLISHABLE_KEY
-        STRIPE_SECRET_KEY
-        EMAIL_HOST_USER
-        EMAIL_HOST_PASSWORD
-        ```
-    1. For the database, the default configurations should be:
-        ```bash
-        DB_NAME=trucksigns_db
-        DB_USER=trucksigns_user
-        DB_PASSWORD=supertrucksignsuser!
-        DB_HOST=localhost
-        DB_PORT=5432
-        ```
-    1. The SECRET_KEY is the django secret key. To generate a new one see: [Stackoverflow Link](https://stackoverflow.com/questions/41298963/is-there-a-function-for-generating-settings-secret-key-in-django)
-
-    1. **NOTE: not required for exercise**<br/>The STRIPE_PUBLISHABLE_KEY and the STRIPE_SECRET_KEY can be obtained from a developer account in [Stripe](https://stripe.com/). 
-        - To retrieve the keys from a Stripe developer account follow the next instructions:
-            1. Log in into your Stripe developer account (stripe.com) or create a new one (stripe.com > Sign Up). This should redirect to the account's Dashboard.
-            1. Go to Developer > API Keys, and copy both the Publishable Key and the Secret Key.
-
-    1. The EMAIL_HOST_USER and the EMAIL_HOST_PASSWORD are the credentials to send emails from the website when a client makes a purchase. This is currently disable, but the code to activate this can be found in views.py in the create order view as comments. Therefore, any valid email and password will work.
-
-1. Run the migrations and then the app:
-    ```bash
-    python manage.py migrate
-    python manage.py runserver
-    ```
-1. Congratulations =) !!! The App should be running in [localhost:8000](http://localhost:8000)
-1. (Optional step) To create a super user run:
-    ```bash
-    python manage.py createsuperuser
-    ```
-
-
-__NOTE:__ To create Truck vinyls with Truck logos in them, first create the __Category__ Truck Sign, and then the __Product__ (can have any name). This is to make sure the frontend retrieves the Truck vinyls for display in the Product Grid as it only fetches the products of the category Truck Sign.
+</details>
 
 ---
 
-<a name="screenshots"></a>
+## 🏗️ Architecture
 
-## Screenshots of the Django Backend Admin Panel
+### 📊 Database Schema
 
-### Mobile View
+```mermaid
+erDiagram
+    Category ||--o{ Product : contains
+    Product ||--o{ ProductVariation : has
+    Product ||--o{ Order : ordered
+    LetteringItemCategory ||--o{ LetteringItemVariation : defines
+    ProductVariation ||--o{ LetteringItemVariation : includes
+    Order ||--|| Payment : processes
+    
+    Category {
+        int id PK
+        string title
+        decimal base_price
+        string description
+    }
+    
+    Product {
+        int id PK
+        string name
+        int category_id FK
+        decimal price
+        string image_url
+        boolean active
+    }
+    
+    Order {
+        int id PK
+        int product_id FK
+        string customer_email
+        decimal total_amount
+        string status
+        datetime created_at
+    }
+```
+
+### 🔄 Request Flow
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant API
+    participant Database
+    participant Stripe
+    participant Email
+    
+    Client->>API: Create Order Request
+    API->>Database: Validate Product
+    Database-->>API: Product Details
+    API->>Stripe: Process Payment
+    Stripe-->>API: Payment Confirmation
+    API->>Database: Save Order
+    API->>Email: Send Confirmation
+    API-->>Client: Order Success Response
+```
+
+---
+
+## 🖼️ Screenshots
+
+### 📱 Mobile Admin Interface
+
+<div align="center">
+<table>
+<tr>
+<td align="center">
+<img src="./screenshots/Admin_Panel_View_Mobile.png" width="250" alt="Mobile Admin Dashboard"/>
+<br><b>Dashboard Overview</b>
+</td>
+<td align="center">
+<img src="./screenshots/Admin_Panel_View_Mobile_2.png" width="250" alt="Mobile Product Management"/>
+<br><b>Product Management</b>
+</td>
+<td align="center">
+<img src="./screenshots/Admin_Panel_View_Mobile_3.png" width="250" alt="Mobile Order Processing"/>
+<br><b>Order Processing</b>
+</td>
+</tr>
+</table>
+</div>
+
+### 🖥️ Desktop Admin Panel
 
 <div align="center">
 
-![alt text](./screenshots/Admin_Panel_View_Mobile.png)  ![alt text](./screenshots/Admin_Panel_View_Mobile_2.png) ![alt text](./screenshots/Admin_Panel_View_Mobile_3.png)
+![Desktop Admin Dashboard](./screenshots/Admin_Panel_View.png)
+*Comprehensive dashboard with real-time analytics*
+
+---
+
+![Product Management Interface](./screenshots/Admin_Panel_View_2.png)
+*Advanced product catalog management*
+
+---
+
+![Order Management System](./screenshots/Admin_Panel_View_3.png)
+*Complete order processing and tracking*
 
 </div>
+
+### 🎨 Product Showcase
+
+<div align="center">
+<table>
+<tr>
+<td align="center">
+<img src="./screenshots/Logo_Grid.png" width="400" alt="Logo Grid"/>
+<br><b>Logo Collection</b>
+</td>
+<td align="center">
+<img src="./screenshots/Pricing_Grid.png" width="400" alt="Pricing Grid"/>
+<br><b>Pricing Structure</b>
+</td>
+</tr>
+<tr>
+<td align="center">
+<img src="./screenshots/Logo_Detail.png" width="400" alt="Logo Detail"/>
+<br><b>Product Customization</b>
+</td>
+<td align="center">
+<img src="./screenshots/Landing_Website_Mobile.png" width="400" alt="Mobile Landing"/>
+<br><b>Mobile Experience</b>
+</td>
+</tr>
+</table>
+</div>
+
 ---
 
-### Desktop View
+## 🛠️ Development
 
-![alt text](./screenshots/Admin_Panel_View.png)
+### Local Development Setup
+
+```bash
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup database
+python manage.py migrate
+python manage.py createsuperuser
+
+# Run development server
+python manage.py runserver
+```
+
+### 🧪 Testing
+
+```bash
+# Run tests
+python manage.py test
+
+# Run with coverage
+coverage run --source='.' manage.py test
+coverage report
+```
+
+### 🔍 Code Quality
+
+```bash
+# Format code
+black .
+isort .
+
+# Lint code
+flake8 .
+pylint backend/
+```
 
 ---
 
-![alt text](./screenshots/Admin_Panel_View_2.png)
+## 🚀 Deployment
+
+### Production Checklist
+
+- [ ] Set `DEBUG=False` in production settings
+- [ ] Configure proper `ALLOWED_HOSTS`
+- [ ] Set up SSL certificates
+- [ ] Configure static file serving
+- [ ] Set up database backups
+- [ ] Configure monitoring and logging
+- [ ] Set up environment variables securely
+
+### 🔧 Production Commands
+
+```bash
+# Production build
+docker-compose -f docker-compose.prod.yml up --build -d
+
+# Database migration
+docker-compose exec web python manage.py migrate
+
+# Collect static files
+docker-compose exec web python manage.py collectstatic --noinput
+
+# Create superuser
+docker-compose exec web python manage.py createsuperuser
+```
 
 ---
 
-![alt text](./screenshots/Admin_Panel_View_3.png)
+## 📚 Resources
 
+### 🔗 Documentation Links
 
+| Resource | Description | Link |
+|----------|-------------|------|
+| **Django** | Web framework documentation | [docs.djangoproject.com](https://docs.djangoproject.com) |
+| **DRF** | REST framework guide | [django-rest-framework.org](https://django-rest-framework.org) |
+| **Docker** | Containerization docs | [docs.docker.com](https://docs.docker.com) |
+| **PostgreSQL** | Database documentation | [postgresql.org/docs](https://postgresql.org/docs) |
+| **Stripe** | Payment processing API | [stripe.com/docs](https://stripe.com/docs) |
 
-<a name="useful_links"></a>
-## Useful Links
+### 🎓 Learning Resources
 
-### Postgresql Database
-- Setup Database: [Digital Ocean Link for Django Deployment on VPS](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-16-04)
+- [Django Best Practices](https://django-best-practices.readthedocs.io/)
+- [REST API Design Guide](https://restfulapi.net/)
+- [Docker Best Practices](https://docs.docker.com/develop/best-practices/)
+- [PostgreSQL Performance Tuning](https://wiki.postgresql.org/wiki/Performance_Optimization)
 
-### Docker
-- [Docker Oficial Documentation](https://docs.docker.com/)
-- Dockerizing Django, PostgreSQL, guinicorn, and Nginx:
-    - Github repo of sunilale0: [Link](https://github.com/sunilale0/django-postgresql-gunicorn-nginx-dockerized/blob/master/README.md#nginx)
-    - Michael Herman article on testdriven.io: [Link](https://testdriven.io/blog/dockerizing-django-with-postgres-gunicorn-and-nginx/)
+---
 
-### Django and DRF
-- [Django Official Documentation](https://docs.djangoproject.com/en/4.0/)
-- Generate a new secret key: [Stackoverflow Link](https://stackoverflow.com/questions/41298963/is-there-a-function-for-generating-settings-secret-key-in-django)
-- Modify the Django Admin:
-    - Small modifications (add searching, columns, ...): [Link](https://realpython.com/customize-django-admin-python/)
-    - Modify Templates and css: [Link from Medium](https://medium.com/@brianmayrose/django-step-9-180d04a4152c)
-- [Django Rest Framework Official Documentation](https://www.django-rest-framework.org/)
-- More about Nested Serializers: [Stackoverflow Link](https://stackoverflow.com/questions/51182823/django-rest-framework-nested-serializers)
-- More about GenericViews: [Testdriver.io Link](https://testdriven.io/blog/drf-views-part-2/)
+## 🤝 Contributing
 
-### Miscellaneous
-- Create Virual Environment with Virtualenv and Virtualenvwrapper: [Link](https://docs.python-guide.org/dev/virtualenvs/)
-- [Configure CORS](https://www.stackhawk.com/blog/django-cors-guide/)
-- [Setup Django with Cloudinary](https://cloudinary.com/documentation/django_integration)
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
 
+### 🐛 Bug Reports
+
+Found a bug? Please create an issue with:
+- Clear description of the problem
+- Steps to reproduce
+- Expected vs actual behavior
+- Environment details
+
+### 💡 Feature Requests
+
+Have an idea? We'd love to hear it! Open an issue with:
+- Feature description
+- Use case explanation
+- Implementation suggestions
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- **Django Community** for the excellent framework
+- **Stripe** for reliable payment processing
+- **Docker** for containerization technology
+- **PostgreSQL** for robust database solutions
+
+---
+
+<div align="center">
+
+### 🌟 Star this repository if you find it helpful!
+
+**Made with ❤️ for the trucking industry**
+
+[⬆️ Back to Top](#-truck-signs-api)
+
+</div>

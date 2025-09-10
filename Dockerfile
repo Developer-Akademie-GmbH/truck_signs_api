@@ -16,6 +16,9 @@ RUN apt-get update \
         netcat-openbsd \
         build-essential \
         libpq-dev \
+        libffi-dev \
+        python3-dev \
+        gcc \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install Python dependencies
